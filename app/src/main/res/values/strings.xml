@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name" translatable="false">DadPlayer</string>
+    <string name="playback_channel">Playback</string>
+    <string name="speaker">Speaker</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="retry">Try again</string>
+    <string name="loading">Loading…</string>
+    <string name="more_options">More options</string>
+    <string name="more_options_of">More options for %1$s</string>
+
+    <string name="unknown_artist">Unknown artist</string>
+    <string name="various_artists">Various artists</string>
+    <string name="no_genre">No genre</string>
+    <string name="no_album">No album</string>
+    <string name="internal_storage">Internal storage</string>
+    <string name="card_or_usb">Card or USB</string>
+
+    <string name="tab_music">Music</string>
+    <string name="tab_kids">Kids</string>
+    <string name="tab_podcasts">Podcasts</string>
+    <string name="tab_lists">Playlists</string>
+    <string name="albums">Albums</string>
+    <string name="artists">Artists</string>
+    <string name="genres">Genres</string>
+    <string name="songs">Songs</string>
+    <string name="folders">Folders</string>
+    <string name="genre">Genre</string>
+    <string name="choose_music_title">Where is your music?</string>
+    <string name="choose_music_text">The app can only read the folders you choose, and nothing else on your phone. You can add more later in Settings.</string>
+    <string name="choose_folder">Choose a folder</string>
+    <string name="looking_for_music">Looking for music…</string>
+    <string name="no_music_title">No music in these folders</string>
+    <string name="no_music_text">Choose a folder with songs: MP3, M4A, FLAC, OGG, Opus or WAV.</string>
+    <string name="see_folders">View folders</string>
+    <string name="kids_music_title">Kids\' music, separate</string>
+    <string name="kids_music_text">Mark the folders with kids\' music to show it here and keep it out of the Music tab.</string>
+    <string name="mark_folders">Mark folders</string>
+    <string name="kids_music_empty_title">These folders are empty</string>
+    <string name="kids_music_empty_text">Or they can\'t be read right now.</string>
+    <string name="gone_title">No longer available</string>
+    <string name="gone_text">This is no longer in your library.</string>
+    <string name="go_back">Go back</string>
+    <string name="search_music">Search your music</string>
+    <string name="search_music_hint">Song, album or artist</string>
+    <string name="clear_search">Clear the search</string>
+    <string name="search_music_title">Search your music</string>
+    <string name="search_music_text">Search songs, albums and artists. Accents don\'t matter.</string>
+    <string name="no_results_title">No results</string>
+    <string name="no_results_text">Nothing matches “%1$s”.</string>
+
+    <string name="order">Sort</string>
+    <string name="by_title">By title</string>
+    <string name="by_artist">By artist</string>
+    <string name="by_year">By year</string>
+    <string name="order_chosen">%1$s, %2$s</string>
+    <string name="a_to_z">A to Z</string>
+    <string name="z_to_a">Z to A</string>
+    <string name="newest_first">newest first</string>
+    <string name="oldest_first">oldest first</string>
+    <string name="order_chosen_hint">Selected. Tap again to reverse</string>
+    <string name="view_as_grid">View as a grid</string>
+    <string name="view_as_list">View as a list</string>
+
+    <string name="play_in">Play on %1$s</string>
+    <string name="shuffle_in">Shuffle on %1$s</string>
+    <string name="play_next_in">Play next on %1$s</string>
+    <string name="add_to_queue_of">Add to queue: %1$s</string>
+    <string name="tap_plays_in">Play on %1$s when tapping a song</string>
+    <string name="tap_plays_in_chosen">Play on %1$s when tapping a song, selected</string>
+    <string name="play_album_in">Play %1$s on %2$s</string>
+    <string name="album_by">%1$s, by %2$s</string>
+    <string name="playing_in">Playing on %1$s</string>
+    <string name="playing_now">Playing</string>
+    <string name="needs_headphones">Connect your Bluetooth headphones and press play</string>
+    <string name="choose_what_to_hear">Choose something to play</string>
+    <string name="connect_headphones">not connected</string>
+    <string name="headphones">Headphones</string>
+    <string name="mini_playing">%1$s: %2$s, playing. Tap to open.</string>
+    <string name="mini_paused">%1$s: %2$s, paused. Tap to open.</string>
+    <string name="mini_empty">%1$s: nothing playing. Tap to open.</string>
+    <string name="play_player">Play: %1$s</string>
+    <string name="pause_player">Pause: %1$s</string>
+    <string name="close">Close</string>
+    <string name="sounds_only_on_headphones">Connect your headphones to play</string>
+    <string name="problem_retry">%1$s Press play to try again.</string>
+    <string name="sent_elsewhere">Android is playing it on %1$s</string>
+    <string name="sounds_on">Playing on %1$s</string>
+    <string name="sounds_on_speaker">Playing on the phone\'s speaker</string>
+    <string name="nothing_queued">The queue is empty</string>
+    <string name="position">Position</string>
+    <string name="position_of">%1$s of %2$s</string>
+    <string name="shuffle_on">Shuffle on</string>
+    <string name="shuffle_off">Shuffle off</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="repeat_queue">Repeat queue</string>
+    <string name="repeat_song">Repeat song</string>
+    <string name="repeat_off">Repeat off</string>
+    <string name="back_10">Back 10 seconds</string>
+    <string name="forward_30">Forward 30 seconds</string>
+    <string name="next_in_queue">Next in queue</string>
+    <string name="speed">Speed: %1$s</string>
+    <string name="problem_file">This file can\'t be opened.</string>
+    <string name="problem_server">The server doesn\'t have it.</string>
+    <string name="problem_loading">It can\'t be loaded. Check your connection.</string>
+
+    <string name="queue_of">Queue · %1$s</string>
+    <string name="queue_empty">It\'s empty. Tap something to play it.</string>
+    <string name="save_as_list">Save as playlist</string>
+    <string name="save_queue_title">Save queue as playlist</string>
+    <string name="remove_from_queue">Remove %1$s from the queue</string>
+
+    <string name="timer_of">Sleep timer · %1$s</string>
+    <string name="timer_state">Sleep timer for %1$s: %2$s</string>
+    <string name="timer_at_end">At the end</string>
+    <string name="timer_text">The volume fades out and playback pauses. The other player keeps going.</string>
+    <string name="timer_end_of_episode">At the end of the episode</string>
+    <string name="timer_end_of_song">At the end of the song</string>
+    <string name="timer_remove">Turn off timer</string>
+
+    <string name="volume">Volume</string>
+    <string name="volume_both">Volume of both players</string>
+    <string name="volume_of">%1$s volume</string>
+    <string name="volume_down">%1$s volume down</string>
+    <string name="volume_up">%1$s volume up</string>
+    <string name="volume_needs_headphones">Connect your headphones to change it.</string>
+    <string name="volume_keys_separate">The volume keys change whichever player is playing, or the headphones if both are. With a player open on screen, they change that one.</string>
+    <string name="volume_keys_together">Without headphones, the volume keys change the speaker\'s volume.</string>
+    <string name="limit_title">Speaker volume limit</string>
+    <string name="limit_text">The speaker will never be louder than this, not even with the volume keys.</string>
+    <string name="limit">Volume limit</string>
+    <string name="limit_none">No limit</string>
+    <string name="limit_set">Limit: %1$s</string>
+    <string name="limit_add">Set limit</string>
+    <string name="limit_now">Never louder than %1$s</string>
+
+    <string name="settings">Settings</string>
+    <string name="theme">Theme</string>
+    <string name="theme_automatic">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="themes_dark">Dark mode</string>
+    <string name="themes_light">Light mode</string>
+    <string name="theme_wallpaper">From wallpaper</string>
+    <string name="rescan">Scan for music again</string>
+    <string name="rescan_text">Done automatically when you open the app</string>
+    <string name="help">Help</string>
+    <string name="log">Playback log</string>
+    <string name="log_reason">Find out why playback stopped</string>
+    <string name="log_text">Everything that has affected playback, newest first. If the music stops unexpectedly, look here for the reason.</string>
+    <string name="share">Share</string>
+    <string name="clear">Clear</string>
+    <string name="log_empty">Nothing yet.</string>
+    <string name="log_subject">DadPlayer log</string>
+    <string name="log_share">Share log</string>
+
+    <string name="reading_folder">Reading “%1$s”…</string>
+    <string name="folders_text">The app can only read the folders in this list and their subfolders. If you remove one, the app loses access to it.</string>
+    <string name="music_folders">Music folders</string>
+    <string name="none_yet">None yet.</string>
+    <string name="remove_folder">Remove %1$s from the app</string>
+    <string name="add_folder">Add folder</string>
+    <string name="kids_folders">Kids\' folders</string>
+    <string name="kids_folders_text">Their music is shown in the Kids tab, separate from the rest. You can mark any of the folders above, or a subfolder.</string>
+    <string name="unmark_kids_folder">Unmark %1$s as kids\' music</string>
+    <string name="mark_kids_folder">Mark a kids\' folder</string>
+    <string name="folders_limits">Android doesn\'t allow choosing the whole storage or the whole Downloads folder. Choose folders inside them.</string>
+    <string name="kids_folder_question">Which folder has kids\' music?</string>
+    <string name="folder_up">Parent folder</string>
+    <string name="phone">Phone</string>
+    <string name="whole_folder">This whole folder</string>
+    <string name="for_children">kids</string>
+    <string name="folder_is_kids">%1$s has kids\' music</string>
+    <string name="folder_is_kids_undo">%1$s has kids\' music. Tap to unmark it</string>
+    <string name="folder_mark_kids">Mark %1$s as kids\' music</string>
+    <string name="is_kids_music">Mark as kids\' music</string>
+    <string name="moved_to_kids">“%1$s” moved to the Kids tab</string>
+
+    <string name="disc">Disc %1$d</string>
+    <string name="go_to_artist">Go to artist</string>
+    <string name="go_to_album">Go to album</string>
+
+    <string name="lists_title">Your playlists</string>
+    <string name="lists_text">Group songs however you like. You can also add them from the ⋮ menu of any song or album.</string>
+    <string name="new_list">New playlist</string>
+    <string name="new_list_more">New playlist…</string>
+    <string name="import_m3u">Import an .m3u file</string>
+    <string name="import_m3u_short">Import .m3u</string>
+    <string name="create">Create</string>
+    <string name="name">Name</string>
+    <string name="file_unreadable">The file couldn\'t be read</string>
+    <string name="imported_list">Imported playlist</string>
+    <string name="list_exported">Exported “%1$s”</string>
+    <string name="file_not_saved">The file couldn\'t be saved</string>
+    <string name="rename">Rename</string>
+    <string name="rename_list">Rename playlist</string>
+    <string name="export">Export</string>
+    <string name="list_empty">It\'s empty. Add songs from the ⋮ menu of any song or album.</string>
+    <string name="remove_from_list">Remove from playlist</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="delete_list_question">Delete “%1$s”?</string>
+    <string name="delete_list_text">The songs stay on your phone.</string>
+    <string name="list_deleted">Playlist deleted</string>
+    <string name="add_to_list">Add to playlist…</string>
+    <string name="add_one_to">Add “%1$s” to…</string>
+    <string name="already_in_list">Already in “%1$s”</string>
+    <string name="added_to_list">Added to “%1$s”</string>
+
+    <string name="podcasts_yours">Your podcasts</string>
+    <string name="podcasts_all">All</string>
+    <string name="podcasts_latest">New</string>
+    <string name="podcasts_started">In progress</string>
+    <string name="podcasts_downloaded">Downloaded</string>
+    <string name="podcasts_latest_empty">No episodes yet. Pull down to refresh.</string>
+    <string name="podcasts_started_empty">Episodes you\'ve started show up here, ready to continue.</string>
+    <string name="podcasts_downloaded_empty">Downloaded episodes play without a connection and show up here.</string>
+    <string name="keep_listening">Continue listening</string>
+    <string name="download_failed">“%1$s” couldn\'t be downloaded</string>
+    <string name="only_unheard">Unplayed</string>
+    <string name="all_heard">You\'ve played them all.</string>
+    <string name="no_episodes">No episodes yet.</string>
+    <string name="show_less">Show less</string>
+    <string name="show_more">Show more</string>
+    <string name="add_audio">Add audio</string>
+    <string name="folder_podcast_text">New files in the folder show up here automatically.</string>
+    <string name="youtube_text">Videos play in another app. Tap one to open it, or share it with the app you prefer.</string>
+    <string name="see_all_on_youtube">View all on YouTube</string>
+    <string name="look_for_episodes">Check for new episodes</string>
+    <string name="mark_all_heard">Mark all as played</string>
+    <string name="remove">Remove</string>
+    <string name="unfollow">Unfollow</string>
+    <string name="remove_question">Remove “%1$s”?</string>
+    <string name="unfollow_question">Unfollow “%1$s”?</string>
+    <string name="remove_text">The files stay on your phone. If you add it again, your progress is still there.</string>
+    <string name="unfollow_text">Its downloads are deleted too. If you follow it again, your progress is still there.</string>
+
+    <string name="open_elsewhere">Open in another app</string>
+    <string name="open">Open</string>
+    <string name="share_more">Share…</string>
+    <string name="share_episode">Share %1$s</string>
+    <string name="stop_download">Cancel download of %1$s</string>
+    <string name="downloaded">Downloaded</string>
+    <string name="download_episode">Download %1$s</string>
+    <string name="episode_notes">Episode notes</string>
+    <string name="notes">Notes</string>
+    <string name="no_notes">This episode has no notes.</string>
+    <string name="mark_heard">Mark as played</string>
+    <string name="mark_unheard">Mark as unplayed</string>
+    <string name="delete_download">Delete download</string>
+    <string name="go_to_podcast">Go to podcast</string>
+    <string name="heard">played</string>
+    <string name="youtube" translatable="false">YouTube</string>
+    <string name="time_left">%1$s left</string>
+    <string name="minutes" translatable="false">%1$d min</string>
+    <string name="hours" translatable="false">%1$d h</string>
+    <string name="hours_minutes" translatable="false">%1$d h %2$d min</string>
+    <string name="today">today</string>
+    <string name="yesterday">yesterday</string>
+
+    <string name="add_podcasts">Add podcasts</string>
+    <string name="add_search">Search</string>
+    <string name="add_search_text">By name or category, plus the most popular in your country</string>
+    <string name="add_address">Add by address</string>
+    <string name="add_address_text">RSS feed, web page or YouTube channel</string>
+    <string name="add_files">Audio files</string>
+    <string name="add_files_text">Any audio on your phone</string>
+    <string name="add_audio_folder">Audio folder</string>
+    <string name="add_audio_folder_text">New files in it are added automatically</string>
+    <string name="backup">Backup</string>
+    <string name="export_text">Your podcasts, what you\'ve played and your settings, in a file</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="import_file">Import</string>
+    <string name="import_file_text">A backup or a podcast list (OPML)</string>
+    <string name="import_not_valid">That file isn\'t a backup or a podcast list (OPML)</string>
+    <string name="import_nothing_new">You already follow all its podcasts</string>
+    <string name="import_done">Imported</string>
+    <string name="import_settings">Settings restored.</string>
+    <string name="importing">Importing…</string>
+    <string name="import_looking">Loading their episodes. The first time takes a while.</string>
+    <string name="podcast_added">Added to your podcasts</string>
+    <string name="add_address_title">Add by address</string>
+    <string name="address">Address</string>
+    <string name="address_example" translatable="false">https://…</string>
+    <string name="address_hint">RSS feed, web page or YouTube channel.</string>
+    <string name="add">Add</string>
+    <string name="my_audio">My audio</string>
+    <string name="files_already_there">Already in “My audio”</string>
+    <string name="files_no_room">. There\'s no room for more individual files: put the rest in a folder and add it</string>
+    <string name="files_unreadable">. The rest can\'t be read</string>
+    <string name="folder_already_there">You\'ve already added that folder</string>
+    <string name="folder_added_empty">“%1$s” has no audio yet. New files will show up automatically</string>
+    <string name="folder_unreadable">The folder can\'t be read</string>
+    <string name="file_named">File: %1$s</string>
+
+    <string name="find_podcasts">Search podcasts</string>
+    <string name="most_heard">Most popular</string>
+    <string name="country">Country</string>
+    <string name="country_now">Country: %1$s</string>
+    <string name="country_automatic">Automatic (%1$s)</string>
+    <string name="find_country">Search country</string>
+    <string name="no_country_found">The directory doesn\'t have that country.</string>
+    <string name="following_now">Following “%1$s”</string>
+    <string name="follow_failed">“%1$s”: %2$s</string>
+    <string name="that_is_an_address">This is an address.</string>
+    <string name="add_that_address">Add it to my podcasts</string>
+    <string name="no_podcasts_found">No podcasts found for “%1$s”.</string>
+    <string name="directory_credit">From the Apple Podcasts directory (%1$s). Can\'t find it, or it\'s only on YouTube? Add it with its link.</string>
+    <string name="following_podcast">Following %1$s</string>
+    <string name="follow_podcast">Follow %1$s</string>
+    <string name="last_episode">last episode %1$s</string>
+    <string name="already_following">Following</string>
+    <string name="follow">Follow</string>
+    <string name="latest_episodes">Latest episodes</string>
+    <string name="no_internet">No internet connection</string>
+    <string name="directory_fails">The directory isn\'t responding. Try again later.</string>
+    <string name="feed_gone">It\'s no longer at that address</string>
+    <string name="feed_private">It requires a username and password</string>
+    <string name="feed_server_fails">The server returned an error</string>
+    <string name="feed_no_connection">No connection, or the address doesn\'t exist</string>
+    <string name="feed_timeout">The server isn\'t responding</string>
+    <string name="feed_unreachable">It can\'t be reached</string>
+    <string name="feed_not_a_podcast">This isn\'t a podcast, or its feed is invalid</string>
+    <string name="youtube_channel_not_found">YouTube channel not found</string>
+    <string name="already_followed">You already follow it</string>
+    <string name="category_all">All</string>
+    <string name="category_comedy">Comedy</string>
+    <string name="category_news">News</string>
+    <string name="category_history">History</string>
+    <string name="category_true_crime">True crime</string>
+    <string name="category_society">Society and culture</string>
+    <string name="category_science">Science</string>
+    <string name="category_sports">Sports</string>
+    <string name="category_kids">Kids and family</string>
+    <string name="category_education">Education</string>
+    <string name="category_health">Health</string>
+    <string name="category_technology">Technology</string>
+    <string name="category_film">Film and TV</string>
+    <string name="category_music">Music</string>
+    <string name="category_fiction">Fiction</string>
+    <string name="category_business">Business</string>
+    <string name="category_leisure">Leisure</string>
+    <string name="category_arts">Arts</string>
+
+    <plurals name="song_count">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
+    <plurals name="album_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d albums</item>
+    </plurals>
+    <plurals name="episode_count">
+        <item quantity="one">%1$d episode</item>
+        <item quantity="other">%1$d episodes</item>
+    </plurals>
+    <plurals name="audio_count">
+        <item quantity="one">%1$d audio file</item>
+        <item quantity="other">%1$d audio files</item>
+    </plurals>
+    <plurals name="new_episodes">
+        <item quantity="one">%1$s, %2$d new</item>
+        <item quantity="other">%1$s, %2$d new</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+    <plurals name="kids_folder_count">
+        <item quantity="one">%1$d for kids</item>
+        <item quantity="other">%1$d for kids</item>
+    </plurals>
+    <plurals name="subfolder_count">
+        <item quantity="one">%1$d subfolder</item>
+        <item quantity="other">%1$d subfolders</item>
+    </plurals>
+    <plurals name="will_play_next">
+        <item quantity="one">Playing next on %2$s</item>
+        <item quantity="other">%1$d songs playing next on %2$s</item>
+    </plurals>
+    <plurals name="added_to_queue">
+        <item quantity="one">Added to queue: %2$s</item>
+        <item quantity="other">%1$d added to queue: %2$s</item>
+    </plurals>
+    <plurals name="queue_saved">
+        <item quantity="one">Saved “%2$s” with %1$d song</item>
+        <item quantity="other">Saved “%2$s” with %1$d songs</item>
+    </plurals>
+    <plurals name="list_created">
+        <item quantity="one">Created “%2$s” with %1$d song</item>
+        <item quantity="other">Created “%2$s” with %1$d songs</item>
+    </plurals>
+    <plurals name="list_imported">
+        <item quantity="one">Imported “%2$s”: %1$d song</item>
+        <item quantity="other">Imported “%2$s”: %1$d songs</item>
+    </plurals>
+    <plurals name="songs_missing">
+        <item quantity="one">%1$d song wasn\'t found</item>
+        <item quantity="other">%1$d songs weren\'t found</item>
+    </plurals>
+    <plurals name="add_songs_to">
+        <item quantity="one">Add %1$d song to…</item>
+        <item quantity="other">Add %1$d songs to…</item>
+    </plurals>
+    <plurals name="songs_added_to_list">
+        <item quantity="one">%1$d song added to “%2$s”</item>
+        <item quantity="other">%1$d songs added to “%2$s”</item>
+    </plurals>
+    <plurals name="episodes_queued">
+        <item quantity="one">%1$d episode added to queue: %2$s</item>
+        <item quantity="other">%1$d episodes added to queue: %2$s</item>
+    </plurals>
+    <plurals name="podcasts_added">
+        <item quantity="one">%1$d podcast added</item>
+        <item quantity="other">%1$d podcasts added</item>
+    </plurals>
+    <plurals name="import_known">
+        <item quantity="one">You already followed %1$d.</item>
+        <item quantity="other">You already followed %1$d.</item>
+    </plurals>
+    <plurals name="import_heard">
+        <item quantity="one">Progress imported for %1$d episode.</item>
+        <item quantity="other">Progress imported for %1$d episodes.</item>
+    </plurals>
+    <plurals name="files_added">
+        <item quantity="one">%1$d audio file added to “My audio”</item>
+        <item quantity="other">%1$d audio files added to “My audio”</item>
+    </plurals>
+    <plurals name="folder_added">
+        <item quantity="one">“%1$s”: %2$d audio file</item>
+        <item quantity="other">“%1$s”: %2$d audio files</item>
+    </plurals>
+</resources>

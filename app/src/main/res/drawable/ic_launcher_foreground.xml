@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:name="headphones">
+        <path android:strokeColor="#5C7CFA" android:strokeWidth="5.2" android:strokeLineCap="round" android:pathData="M29.5,55 V53 A24.5,24.5 0 0,1 78.5,53 V55" />
+        <path android:fillColor="#5C7CFA" android:pathData="M23.75,57.75 a4.75,4.75 0 0,1 9.5,0 v4.5 a4.75,4.75 0 0,1 -9.5,0 Z" />
+        <path android:fillColor="#5C7CFA" android:pathData="M74.75,57.75 a4.75,4.75 0 0,1 9.5,0 v4.5 a4.75,4.75 0 0,1 -9.5,0 Z" />
+    </group>
+    <path android:name="play" android:fillColor="#FF8A3D" android:strokeColor="#FF8A3D" android:strokeWidth="2.4" android:strokeLineJoin="round" android:pathData="M48.64,44.5 L63.26,53 L48.64,61.5 Z" />
+    <group android:name="moustache" android:translateX="54" android:translateY="75.3" android:scaleX="0.9" android:scaleY="0.9">
+        <path android:fillColor="#FFF4E6" android:strokeColor="#FFF4E6" android:strokeWidth="1.4" android:strokeLineJoin="round" android:pathData="M0,-1.8 C2.4,-6.6 8.4,-7.6 12.2,-3.8 C15.2,-0.8 19.6,-1.4 22.6,-6.4 C22.4,0.4 18.4,4 13.6,5.2 C8.2,6.4 3,4.8 0,1.4 C-3,4.8 -8.2,6.4 -13.6,5.2 C-18.4,4 -22.4,0.4 -22.6,-6.4 C-19.6,-1.4 -15.2,-0.8 -12.2,-3.8 C-8.4,-7.6 -2.4,-6.6 0,-1.8 Z" />
+    </group>
+</vector>

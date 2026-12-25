@@ -1,0 +1,25 @@
+{
+  "library": {
+    "podcasts": [
+      {"id": 7345678901234567890, "url": "https://show.example/feed", "title": "My show", "author": "Ann", "opened": 5, "named": true, "rating": 4}
+    ],
+    "episodes": [
+      {"id": -11, "podcast": 7345678901234567890, "title": "Heard", "url": "https://audio.example/1.mp3", "image": "", "published": 100, "durationMs": 1000, "size": 9},
+      {"id": -12, "podcast": 7345678901234567890, "title": "Started", "url": "https://audio.example/2.mp3", "image": "", "published": 200, "durationMs": 600000, "size": 9}
+    ],
+    "marks": [
+      {"id": -11, "positionMs": 0, "durationMs": 1000, "played": true, "at": 10},
+      {"id": -12, "positionMs": 60000, "durationMs": 600000, "played": false, "at": 20}
+    ]
+  },
+  "settings": {
+    "appearance": "DARK",
+    "lightTheme": "latte",
+    "darkTheme": "nord",
+    "podcastCountry": "MX",
+    "speakerLimit": 0.5,
+    "speeds": {"headphones": 1.5, "speaker": 1.1},
+    "kidsFolders": ["Music/Kids/"],
+    "somethingNewer": true
+  }
+}
