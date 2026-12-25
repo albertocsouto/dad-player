@@ -25,21 +25,21 @@ jobs:
           cache: gradle
       - name: Check the style, the tests and the coverage, and build the app
         run: ./gradlew ktlint koverVerifyDebug koverHtmlReportDebug assembleRelease --continue
-      - name: Show the coverage and prepare its report
-        run: tools/coverage.sh >> "$GITHUB_STEP_SUMMARY"
+      - name: Show the coverage and prepare the website
+        run: tools/website.sh >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the test reports to see what failed
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: test-reports
           path: app/build/reports/tests
-      - name: Prepare the coverage report
+      - name: Keep the website to publish it
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: app/build/reports/kover/htmlDebug
+          path: build/website
 
-  publish-coverage:
+  publish-website:
     if: github.ref == 'refs/heads/main'
     needs: checks
     runs-on: ubuntu-24.04

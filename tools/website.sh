@@ -1,12 +1,19 @@
 #!/bin/bash
-# Prepares Kover's report to publish it: the colors of the app, a layout for phones and the data for the badge of the README.
-# Prints the results as Markdown. Run it after ./gradlew koverVerifyDebug koverHtmlReportDebug
+# Prepares the website in build/website: the page in site, the images of the README and Kover's report with the colors of the app.
+# Prints the coverage as Markdown. Run it after ./gradlew koverVerifyDebug koverHtmlReportDebug
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-report=app/build/reports/kover/htmlDebug
+website=build/website
+report=$website/coverage
 coverage=$(./gradlew -q koverLogDebug | grep -oE '[0-9]+(\.[0-9])?' | head -1)
 tests=$(cat app/build/test-results/testDebugUnitTest/*.xml | grep -c '<testcase ')
+
+rm -rf $website
+mkdir -p $website
+cp -R site/. $website
+cp -R docs/images $website/images
+cp -R app/build/reports/kover/htmlDebug $report
 
 cat tools/coverage.css >> $report/css/coverage.css
 cp docs/images/icon.svg $report/img/

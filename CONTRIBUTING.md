@@ -16,7 +16,7 @@ You need JDK 17 and the Android SDK. Gradle downloads the rest.
 ./gradlew ktlintFormat          # fix the code style
 ```
 
-GitHub runs the same checks on every pull request, and publishes the [coverage report](https://albertocsouto.github.io/dad-player/) of the main branch.
+GitHub runs the same checks on every pull request, and publishes the [website](https://albertocsouto.github.io/dad-player/), which is in `site`, with the [coverage report](https://albertocsouto.github.io/dad-player/coverage/) of the main branch.
 
 ## Code style
 
