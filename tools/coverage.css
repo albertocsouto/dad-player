@@ -1,0 +1,65 @@
+/* The coverage report in the colors of the icon. tools/coverage.sh adds it after Kover's own styles. */
+:root {
+  color-scheme: dark;
+  --background: #141930;
+  --surface: #1c2240;
+  --line: #2f3762;
+  --text: #fff4e6;
+  --quiet: #a9b0d0;
+  --blue: #8ba3ff;
+  --orange: #ff8a3d;
+}
+
+body { background: var(--background); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+div.content { box-sizing: border-box; width: auto; max-width: 1100px; margin: auto; padding: 32px 20px; }
+div.footer { color: var(--quiet); }
+h1, h2 { color: var(--text); font-weight: 700; }
+h1 { font-size: 28px; margin: 20px 0; }
+h2 { font-size: 19px; margin: 28px 0 12px; }
+a { color: var(--blue); }
+br { display: none; }
+
+.breadCrumbs { color: var(--quiet); }
+.breadCrumbs::before {
+  content: ""; display: inline-block; width: 40px; height: 40px; margin-right: 12px; vertical-align: middle;
+  background: url(../img/icon.svg) center / contain;
+}
+
+table.coverageStats { background: var(--surface); border-collapse: separate; border-spacing: 0; border-radius: 16px; overflow: hidden; }
+table.coverageStats th, table.coverageStats td { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+table.coverageStats tr:last-child td { border-bottom: none; }
+table.coverageStats th { background: none; border-bottom: 1px solid var(--line); font-size: 13px; }
+table.coverageStats th, table.coverageStats th a { color: var(--quiet); }
+table.coverageStats th.sortedAsc a, table.coverageStats th.sortedDesc a { background: none; color: var(--orange); }
+table.coverageStats th.sortedAsc a::after { content: " ↑"; }
+table.coverageStats th.sortedDesc a::after { content: " ↓"; }
+table.coverageStats td.name { font-weight: 600; overflow-wrap: anywhere; }
+.percent { font-size: 100%; font-weight: 600; }
+.absValue { color: var(--quiet); font-size: 13px; }
+
+/* The totals, which are a table with a single row. */
+h1 + table.coverageStats:not(:has(tr:nth-child(3))) td.coverageStat { padding: 16px; }
+h1 + table.coverageStats:not(:has(tr:nth-child(3))) .percent { display: block; color: var(--orange); font-size: 30px; line-height: 1.2; }
+
+br + table.coverageStats, br + pre { margin-top: 24px; }
+pre { background: var(--surface); border-radius: 16px; overflow-x: auto; }
+code.sourceCode {
+  display: block; box-sizing: border-box; background: none !important; color: var(--text) !important;
+  border: none; padding: 16px !important; font: 13px/1.6 ui-monospace, Menlo, monospace;
+}
+code.sourceCode .hljs-ln-numbers { background: none !important; border: none !important; color: var(--quiet) !important; opacity: .6; }
+code.sourceCode .hljs-keyword, code.sourceCode .hljs-meta, code.sourceCode .hljs-literal { color: var(--blue); }
+code.sourceCode .hljs-string { color: #9be39b; }
+code.sourceCode .hljs-number, code.sourceCode .hljs-variable, code.sourceCode .hljs-subst { color: var(--orange); }
+code.sourceCode .hljs-comment { color: var(--quiet); }
+code.sourceCode .hljs-title, code.sourceCode .hljs-type, code.sourceCode .hljs-built_in { color: #ffc78f; }
+code.sourceCode .fc { background: #4caf5026; }
+code.sourceCode .pc { background: #ffc10738; }
+code.sourceCode .nc { background: #f4433652; }
+
+/* On a phone, only the branches and the lines. */
+@media (max-width: 700px) {
+  table.coverageStats .coverageStat:nth-child(2), table.coverageStats .coverageStat:nth-last-child(1),
+  table.coverageStats .coverageStat:nth-last-child(4) { display: none; }
+  table.coverageStats th, table.coverageStats td { padding: 10px 12px; }
+}

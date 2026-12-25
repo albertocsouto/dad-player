@@ -25,8 +25,8 @@ jobs:
           cache: gradle
       - name: Check the style, the tests and the coverage, and build the app
         run: ./gradlew ktlint koverVerifyDebug koverHtmlReportDebug assembleRelease --continue
-      - name: Show the coverage
-        run: tools/coverage.sh app/build/reports/kover/htmlDebug/coverage.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Show the coverage and prepare its report
+        run: tools/coverage.sh >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the test reports to see what failed
         if: failure()
         uses: actions/upload-artifact@v7
