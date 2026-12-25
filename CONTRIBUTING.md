@@ -40,4 +40,4 @@ If you change a screen, look at it in light and dark, in landscape and with larg
 
 GitHub then builds the APK, signs it and adds it to the release in a few minutes. The key is in the secrets `SIGNING_KEY` (the keystore in base64) and `SIGNING_KEY_PASSWORD`. Android only accepts updates signed with the same key, so losing it would force everyone to reinstall the app.
 
-Each release includes R8's `mapping.txt`, to read the crashes in the playback logs with Android's `retrace`.
+Each release includes R8's `mapping.txt`, compressed, to read the crashes in the playback logs with Android's `retrace`.
