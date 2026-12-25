@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/albertocsouto/dad-player)](https://github.com/albertocsouto/dad-player/releases/latest)
 [![License](https://img.shields.io/github/license/albertocsouto/dad-player)](LICENSE)
 
-**One phone, two players at once.** Stories for the kids on the phone's speaker, your podcast on your Bluetooth headphones. Moms, grandparents and babysitters are welcome too.
+**One phone, two players at once.** Songs or stories for the kids on the phone's speaker, your music or your podcast on your Bluetooth headphones. Moms, grandparents and babysitters are welcome too.
 
 Android normally sends everything to the same output. DadPlayer is a music and podcast app with two independent players: one always plays on the speaker, and the other always on your headphones. Each has its own queue, volume and media controls. [Try how they behave](https://albertocsouto.github.io/dad-player/) without installing anything.
 
