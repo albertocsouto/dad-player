@@ -25,6 +25,20 @@ These tests check what the app asks Android to do, not what Android does with it
 
 The files for the tag reader tests are in `app/src/test/resources/tags`, and `make.sh` generates them again.
 
+### Do the tests notice the faults?
+
+The coverage says that a line ran, not that a test would notice if it broke. [PIT](https://pitest.org) checks that: it breaks the app in many small ways, such as turning a condition around or removing a call, and runs the tests after each one.
+
+```sh
+./gradlew mutationTest -Pmutate='AudioFocus*,FocusPolicy*' -Pwith=DecksTest,RulesTest
+```
+
+`-Pmutate` chooses the classes to break, and `-Pwith` the tests to run. Without `-Pwith` it runs all of them, which takes longer. The report is in `app/build/reports/mutations`, and "survived" marks the faults that no test noticed.
+
+Use it on the classes you change, above all in `playback`. The whole app would take too long, so GitHub doesn't run it, and there is no minimum to reach. Some faults can't be noticed: they change nothing, or they're in code that the Kotlin compiler adds.
+
+To catch one that survives, check what the app does rather than what it writes in the log.
+
 ## Playback
 
 These commands show where each sound is really playing, and the playback log as it's written:

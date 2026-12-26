@@ -18,6 +18,7 @@ json = "20261213"
 ktlint = "1.8.0"
 serialization = "1.13.0"
 kover = "0.9.11"
+pitest = "1.31.1"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -42,6 +43,7 @@ androidx-test-junit = { module = "androidx.test.ext:junit", version.ref = "andro
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 media3-test = { module = "androidx.media3:media3-test-utils-robolectric", version.ref = "media3" }
 ktlint = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint" }
+pitest = { module = "org.pitest:pitest-command-line", version.ref = "pitest" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

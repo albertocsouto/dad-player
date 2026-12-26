@@ -56,7 +56,8 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
-val ktlint: Configuration by configurations.creating
+val ktlint = configurations.create("ktlint")
+val pitest = configurations.create("pitest")
 
 dependencies {
     implementation(libs.androidx.core.ktx)
@@ -83,6 +84,7 @@ dependencies {
     ktlint(libs.ktlint) {
         attributes { attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling.EXTERNAL)) }
     }
+    pitest(libs.pitest)
 }
 
 kover {
@@ -110,3 +112,44 @@ fun registerKtlint(name: String, about: String, vararg options: String) = tasks.
 
 registerKtlint("ktlint", "Checks the code style.")
 registerKtlint("ktlintFormat", "Fixes the code style.", "--format")
+
+fun classesNamedIn(property: String, default: String) =
+    providers.gradleProperty(property).getOrElse(default).split(",").joinToString(",") { "com.dadplayer.*$it" }
+
+/**
+ * Breaks the app on purpose in many small ways, and reports the ones that no test notices.
+ *
+ * PIT runs the tests by itself, so it needs what Gradle gives them: access to `java.io` and the whole classpath. Without Android's
+ * classes, it would skip the tests that simulate the phone, and not say so. A test may wait up to 10 seconds, so the time limit is
+ * longer: PIT takes a test that runs out of time for one that noticed the fault. It also kills tests halfway, and they leave gigabytes
+ * of files behind, so they get their own folder.
+ */
+val mutationTest = tasks.register<JavaExec>("mutationTest") {
+    group = "verification"
+    description = "Checks that the tests notice faults in some classes. -Pmutate chooses the classes, and -Pwith the tests."
+    val tests = tasks.named<Test>("testDebugUnitTest").get().classpath
+    val report = layout.buildDirectory.dir("reports/mutations").get().asFile
+    val leftovers = temporaryDir.resolve("tests")
+    classpath = pitest + tests
+    mainClass = "org.pitest.mutationtest.commandline.MutationCoverageReport"
+    args(
+        "--targetClasses=${classesNamedIn("mutate", default = "AudioFocus*,FocusPolicy*")}",
+        "--targetTests=${classesNamedIn("with", default = "Test")}",
+        "--mutableCodePaths=*classes.jar",
+        "--excludedClasses=*_Impl*,*\$\$serializer,*inlined*",
+        "--avoidCallsTo=kotlin.jvm.internal,kotlin.ResultKt",
+        "--jvmArgs=-Xmx1g,--add-opens=java.base/java.io=ALL-UNNAMED,-Djava.io.tmpdir=$leftovers",
+        "--timeoutConst=12000",
+        "--threads=4",
+        "--mutationUnitSize=8",
+        "--sourceDirs=$projectDir/src/main/java",
+        "--reportDir=$report",
+        "--timestampedReports=false",
+    )
+    doFirst {
+        report.deleteRecursively()
+        leftovers.deleteRecursively()
+        leftovers.mkdirs()
+    }
+    doLast { leftovers.deleteRecursively() }
+}
