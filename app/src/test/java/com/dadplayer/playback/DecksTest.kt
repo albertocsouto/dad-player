@@ -180,6 +180,18 @@ class DecksTest : PlaybackTest() {
         headphones.waitToPlay()
     }
 
+    @Test fun theHeadphonesResumeAfterAnotherInterruptionAtTheEndOfACall() {
+        interruptTheHeadphones()
+        phone.startCall()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        phone.endCall()
+        advance(1_000)
+        assertFalse("the other interruption goes on", headphones.wantsToPlay)
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        headphones.waitToPlay()
+    }
+
     @Test fun anotherInterruptionAtTheEndOfACallStillPausesTheHeadphones() {
         interruptTheHeadphones()
         phone.startCall()
