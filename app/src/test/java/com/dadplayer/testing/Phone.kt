@@ -7,6 +7,7 @@ import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.os.Looper
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.AudioDeviceInfoBuilder
 import org.robolectric.shadows.ShadowAudioTrack
 import org.robolectric.util.ReflectionHelpers
@@ -17,7 +18,7 @@ private const val NORMAL_VOLUME = 9
 /** What surrounds the app: the speaker, the headphones, the calls and the other apps. */
 class Phone(context: Context) {
     val audio: AudioManager = context.getSystemService(AudioManager::class.java)
-    private val shadow = shadowOf(audio)
+    private val shadow = Shadow.extract<AudioFocusLine>(audio)
 
     val speaker = device(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, id = 1)
     val headphones = device(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, id = 2)
@@ -70,7 +71,11 @@ class Phone(context: Context) {
 
     fun denyFocus(result: Int = AudioManager.AUDIOFOCUS_REQUEST_FAILED) = shadow.setNextFocusRequestResponse(result)
 
+    /** Whether the app has the audio focus, or will get it back after an interruption. */
+    val isAppInFocusLine get() = shadow.hasTheApp
+
     fun changeFocus(change: Int) {
+        if (change == AudioManager.AUDIOFOCUS_LOSS) shadow.hasTheApp = false
         shadow.lastAudioFocusRequest.listener.onAudioFocusChange(change)
         idle()
     }

@@ -17,6 +17,7 @@ The tests that need Android extend `AppTest`, which runs the real app with [Robo
 - `FakeWeb`: the internet, with only the addresses that a test publishes.
 - `FakeStorage`: the files that Android's folder picker offers.
 - `RealTimeAudioTrack`: Robolectric's audio track plays everything at once. This one takes as long as the sound lasts.
+- `AudioFocusLine`: whether the app is in Android's line for the audio focus. Robolectric doesn't know, and tests read it from `Phone`.
 
 Time only goes by with `advance` and `waitUntil`, so a test can wait ten minutes in an instant. While something plays, use `letItPlay` or `keepPlaying`, because ExoPlayer gives up when the clock jumps and the sound doesn't. Wait for results with `waitUntil` instead of checking them right away: other threads work at their own pace.
 

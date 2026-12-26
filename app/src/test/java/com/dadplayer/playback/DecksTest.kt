@@ -119,6 +119,7 @@ class DecksTest : PlaybackTest() {
         interruptTheHeadphones()
         advance(4 * MINUTE_MS)
         assertTrue(decks.isWaitingToResume)
+        assertTrue("or Android wouldn't tell when it ends", phone.isAppInFocusLine)
         phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
         headphones.waitToPlay()
         waitForLog("Headphones: ▶ play (audio focus regained)")
@@ -140,6 +141,7 @@ class DecksTest : PlaybackTest() {
         interruptTheHeadphones()
         advance(6 * MINUTE_MS)
         assertFalse(decks.isWaitingToResume)
+        waitForLog("The interruption is too long")
         waitForLog("Audio focus released")
         phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
         advance(1_000)
@@ -166,6 +168,29 @@ class DecksTest : PlaybackTest() {
         phone.endCall()
         phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
         waitForPauses(speaker)
+    }
+
+    @Test fun theInterruptionCountsFromTheEndOfTheCall() {
+        interruptTheHeadphones()
+        phone.startCall()
+        advance(4 * MINUTE_MS)
+        phone.endCall()
+        advance(4 * MINUTE_MS)
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        headphones.waitToPlay()
+    }
+
+    @Test fun anotherInterruptionAtTheEndOfACallStillPausesTheHeadphones() {
+        interruptTheHeadphones()
+        phone.startCall()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        headphones.resume()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        phone.endCall()
+        advance(1_000)
+        assertFalse("the end of the call isn't the end of the interruption", headphones.wantsToPlay)
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        headphones.waitToPlay()
     }
 
     @Test fun afterPlayingDuringAnInterruptionTheUserDecides() {
@@ -257,18 +282,42 @@ class DecksTest : PlaybackTest() {
     @Test fun releasesTheFocusWhenNothingPlays() {
         speaker.play(songs(1, seconds = 120))
         speaker.waitToPlay()
+        assertTrue("or other apps would play over it", phone.isAppInFocusLine)
         speaker.pause()
         waitForLog("Audio focus released: nothing is playing")
+        assertFalse(phone.isAppInFocusLine)
+    }
+
+    @Test fun theLogTellsWhatHappensToTheFocus() {
+        playBoth()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK)
+        phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS)
+        waitForPauses(headphones)
+        headphones.resume()
+        val expected = listOf(
+            "Audio focus requested: granted",
+            "Another app plays over: Android lowers the volume",
+            "Audio focus lost temporarily (call, assistant…)",
+            "Audio focus regained",
+            "Audio focus lost: another app is playing",
+            "Audio focus requested: granted",
+        )
+        fun written() = log.filter { it.startsWith("Audio focus") || it.startsWith("Another app") }
+        waitUntil("the log is complete") { written().size >= expected.size }
+        assertEquals(expected, written())
     }
 
     @Test fun theSpeakerSharesTheFocusOnlyWithoutHeadphones() {
         speaker.play(songs(1, seconds = 120))
         speaker.waitToPlay()
         phone.connect()
+        assertFalse("it would pause the other apps", phone.isAppInFocusLine)
         waitForLog("Speaker: plays beside other apps")
-        waitForLog("Audio focus released")
         phone.disconnect()
         waitForLog("Speaker: pauses when another app plays")
+        assertTrue(phone.isAppInFocusLine)
         assertTrue(speaker.wantsToPlay)
     }
 
