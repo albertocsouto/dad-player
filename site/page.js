@@ -82,8 +82,9 @@ const SCENES = {
     set(speaker, false, 'paused by a call');
     set(headphones, false, 'paused by a call');
     say('Grandma is on the phone', 'Hang up', () => {
-      bothPlay();
-      say('Where were we? Both go on');
+      set(speaker, false);
+      set(headphones, true);
+      say('Yours goes on. The speaker never starts by itself');
     });
   },
   disconnect: () => {
@@ -123,7 +124,7 @@ function play(track) {
 
 function toggle(player) {
   if (player.status === 'not connected') return reword('Connect your Bluetooth headphones and press play');
-  if (player.status === 'paused by a call') return reword('It goes on when you hang up');
+  if (player.status === 'paused by a call') return reword('Grandma first');
   set(player, !player.isPlaying);
 }
 

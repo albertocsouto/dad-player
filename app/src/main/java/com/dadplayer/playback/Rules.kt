@@ -17,11 +17,15 @@ fun sharesFocus(isSpeakerPlayer: Boolean, headphonesConnected: Boolean) = !(isSp
 
 /**
  * Handles a single audio focus for the whole app, so the two players never pause each other. After a transient loss, such as a
- * call, it resumes the players it paused. After a permanent one, such as another music app, it doesn't.
+ * call, it resumes the players it paused, if they [Pausable.resumesByItself]. After a permanent one, such as another music app, it
+ * doesn't.
  */
 class FocusPolicy(private val players: () -> List<Pausable>) {
     interface Pausable {
         val wantsToPlay: Boolean
+
+        /** The speaker doesn't: a sound that everybody hears only starts when the user asks. */
+        val resumesByItself: Boolean
 
         fun pause()
 
@@ -36,13 +40,18 @@ class FocusPolicy(private val players: () -> List<Pausable>) {
     val anyWantsToPlay get() = players().any { it.wantsToPlay }
 
     fun onLoss(transient: Boolean) {
-        toResume = if (transient) players().filter { it.wantsToPlay } else emptyList()
+        toResume = if (transient) players().filter { it.wantsToPlay && it.resumesByItself } else emptyList()
         players().forEach { it.pause() }
     }
 
     fun onGain() {
         val resuming = toResume
-        toResume = emptyList()
+        forget()
         resuming.forEach { it.resume() }
+    }
+
+    /** Leaves paused the players that were going to resume. */
+    fun forget() {
+        toResume = emptyList()
     }
 }

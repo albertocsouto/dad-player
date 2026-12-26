@@ -19,8 +19,8 @@ android {
         applicationId = "com.dadplayer"
         minSdk = 31
         targetSdk = 37
-        versionCode = 31
-        versionName = "1.0.0"
+        versionCode = 32
+        versionName = "1.0.1"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

@@ -9,12 +9,17 @@ import androidx.core.content.edit
 import com.dadplayer.library.DeckState
 import com.dadplayer.testing.FakeWeb
 import com.dadplayer.testing.feed
+import java.time.Duration
+import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.shadows.ShadowSystemClock
+
+private const val MINUTE_MS = 60_000L
 
 class DecksTest : PlaybackTest() {
     private val prefs = app.getSharedPreferences("decks", Context.MODE_PRIVATE)
@@ -76,7 +81,7 @@ class DecksTest : PlaybackTest() {
         waitForLog("Headphones: plays on speaker, muted")
     }
 
-    @Test fun aCallPausesBothAndTheyResumeAtTheEnd() {
+    @Test fun aCallPausesBothAndOnlyTheHeadphonesResume() {
         playBoth()
         phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
         phone.startCall()
@@ -88,9 +93,8 @@ class DecksTest : PlaybackTest() {
         advance(1_000)
         assertFalse("the focus comes back before the headphones' audio", headphones.wantsToPlay)
         phone.endCall()
-        waitForPauses()
+        waitForPauses(speaker)
         assertFalse(decks.isWaitingToResume)
-        phone.audio.mode = AudioManager.MODE_NORMAL
     }
 
     @Test fun anotherAppPausesOnlyTheHeadphones() {
@@ -104,14 +108,141 @@ class DecksTest : PlaybackTest() {
         assertFalse("it doesn't come back after another app's music", headphones.wantsToPlay)
     }
 
-    @Test fun aTemporaryInterruptionResumes() {
+    private fun interruptTheHeadphones() {
+        playBoth()
+        speaker.pause()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        headphones.waitToStop()
+    }
+
+    @Test fun theHeadphonesResumeAfterAShortInterruption() {
+        interruptTheHeadphones()
+        advance(4 * MINUTE_MS)
+        assertTrue(decks.isWaitingToResume)
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        headphones.waitToPlay()
+        waitForLog("Headphones: ▶ play (audio focus regained)")
+    }
+
+    @Test fun theSpeakerNeverResumesByItself() {
         speaker.play(songs(1, seconds = 120))
         speaker.waitToPlay()
         phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
         speaker.waitToStop()
+        assertFalse(decks.isWaitingToResume)
+        waitForLog("Audio focus released: nothing is playing")
         phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
-        speaker.waitToPlay()
-        waitForLog("Speaker: ▶ play (audio focus regained)")
+        advance(1_000)
+        assertFalse(speaker.wantsToPlay)
+    }
+
+    @Test fun aLongInterruptionDoesNotResume() {
+        interruptTheHeadphones()
+        advance(6 * MINUTE_MS)
+        assertFalse(decks.isWaitingToResume)
+        waitForLog("Audio focus released")
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        advance(1_000)
+        assertFalse("nobody remembers it any more", headphones.wantsToPlay)
+    }
+
+    @Test fun anInterruptionThatLastsAllNightDoesNotResume() {
+        interruptTheHeadphones()
+        ShadowSystemClock.simulateDeepSleep(Duration.ofHours(8))
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        advance(1_000)
+        assertFalse("the phone's timers stop while it sleeps", headphones.wantsToPlay)
+        assertFalse(decks.isWaitingToResume)
+        waitForLog("Audio focus released")
+    }
+
+    @Test fun theHeadphonesResumeAfterALongCall() {
+        playBoth()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        phone.startCall()
+        waitForPauses(speaker, headphones)
+        advance(12 * MINUTE_MS)
+        ShadowSystemClock.simulateDeepSleep(Duration.ofHours(1))
+        phone.endCall()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        waitForPauses(speaker)
+    }
+
+    @Test fun afterPlayingDuringAnInterruptionTheUserDecides() {
+        interruptTheHeadphones()
+        headphones.resume()
+        headphones.waitToPlay()
+        assertFalse(decks.isWaitingToResume)
+        headphones.pause()
+        headphones.waitToStop()
+        waitForLog("Audio focus released: nothing is playing")
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        advance(1_000)
+        assertFalse("the user had paused it", headphones.wantsToPlay)
+    }
+
+    @Test fun aPlayRefusedDuringACallDoesNotForgetWhatWasPlaying() {
+        interruptTheHeadphones()
+        phone.startCall()
+        phone.denyFocus()
+        headphones.resume()
+        assertFalse("it can't play over a call", headphones.wantsToPlay)
+        phone.endCall()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        headphones.waitToPlay()
+    }
+
+    /** What can happen in the phone without the user touching the app. */
+    private val outside = mapOf<String, () -> Unit>(
+        "another app plays" to { phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS) },
+        "another app interrupts" to { phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) },
+        "a notification sounds" to { phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) },
+        "the focus comes back" to { phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN) },
+        "a call starts" to { phone.startCall() },
+        "a call ends" to { phone.endCall() },
+        "the headphones disconnect" to { phone.disconnect() },
+        "the headphones connect" to { phone.connect() },
+        "some minutes go by" to { advance(6 * MINUTE_MS) },
+    )
+
+    /** Plays both, with the headphones connected or not, and lets anything happen. [check] receives what has happened. */
+    private fun afterAnything(prepare: () -> Unit = {}, check: (List<String>) -> Unit) {
+        playBoth()
+        val random = Random(1)
+        repeat(60) {
+            phone.endCall()
+            phone.disconnect()
+            if (random.nextBoolean()) phone.connect()
+            decks.all.forEach(Deck::resume)
+            prepare()
+            val happened = mutableListOf<String>()
+            repeat(5) {
+                val (name, happen) = outside.entries.random(random)
+                happened += name
+                happen()
+                check(happened)
+            }
+            decks.all.forEach(Deck::pause)
+        }
+        phone.endCall()
+    }
+
+    @Test fun nothingFromOutsidePlaysWhatTheUserPaused() {
+        val interruptAndPause = {
+            phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+            decks.all.forEach(Deck::resume)
+            assertTrue("the user can play during an interruption", speaker.wantsToPlay)
+            decks.all.forEach(Deck::pause)
+        }
+        afterAnything(interruptAndPause) { assertTrue("it played by itself after: $it", decks.all.none(Deck::wantsToPlay)) }
+    }
+
+    @Test fun onceTheSpeakerStopsOnlyTheUserPlaysIt() {
+        var hasStopped = false
+        afterAnything(prepare = { hasStopped = false }) {
+            assertFalse("the speaker played by itself after: $it", hasStopped && speaker.wantsToPlay)
+            hasStopped = !speaker.wantsToPlay
+        }
     }
 
     @Test fun withoutTheFocusItDoesNotPlay() {

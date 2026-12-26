@@ -49,8 +49,6 @@ class Decks(app: Application, private val db: Db, private val scope: CoroutineSc
 
     private val focus: AudioFocus = AudioFocus(audio, { isInCall }) { all.filter(::sharesFocus) }
 
-    /** Pauses and resumes for calls the players that don't take part in the audio focus, which would tell them otherwise. */
-    private val callPolicy = FocusPolicy { all.filterNot(::sharesFocus) }
     private var isInCall = false
 
     val speaker: Deck = Deck(
@@ -80,7 +78,7 @@ class Decks(app: Application, private val db: Db, private val scope: CoroutineSc
     fun byId(id: String) = if (id == SPEAKER) speaker else headphones
 
     /** Whether a player is paused by a call or similar, and will resume when it ends. */
-    val isWaitingToResume get() = focus.isWaiting || callPolicy.isWaiting
+    val isWaitingToResume get() = focus.isWaiting
 
     private fun sharesFocus(deck: Deck) = sharesFocus(isSpeakerPlayer = deck === speaker, headphonesConnected = headphones.device != null)
 
@@ -239,15 +237,13 @@ class Decks(app: Application, private val db: Db, private val scope: CoroutineSc
 
     private fun onCallStarted() {
         PlaybackLog.add("Call started")
-        Deck.withCause("call") { callPolicy.onLoss(transient = true) }
+        val unawareOfTheCall = all.filterNot(::sharesFocus)
+        Deck.withCause("call") { unawareOfTheCall.forEach(Deck::pause) }
     }
 
     private fun onCallEnded() {
         PlaybackLog.add("Call ended")
-        Deck.withCause("end of the call") {
-            callPolicy.onGain()
-            focus.onCallEnded()
-        }
+        Deck.withCause("end of the call") { focus.onCallEnded() }
     }
 
     init {

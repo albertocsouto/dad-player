@@ -23,7 +23,8 @@ Android normally sends everything to the same output. DadPlayer is a music and p
 **Two players**
 - Each player sticks to its output. If the headphones disconnect, theirs pauses and never jumps to the speaker.
 - The headphone buttons always control the headphones, whatever the speaker is playing.
-- A call pauses both, and they resume when it ends. Other apps play on the headphones while the speaker goes on.
+- A call pauses both. When it ends, the headphones go on, and the speaker waits for you: it never starts by itself.
+- Other apps play on the headphones while the speaker goes on.
 - Separate volumes, a volume limit for the speaker and a sleep timer for each player.
 
 **Music**

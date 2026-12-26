@@ -5,6 +5,7 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.ComponentName
 import android.content.Intent
+import android.media.AudioManager
 import android.media.VolumeProvider
 import android.media.browse.MediaBrowser.MediaItem
 import android.media.session.MediaSession
@@ -104,17 +105,20 @@ class PlaybackServiceTest : PlaybackTest() {
         assertNotNull("the card stays", card(HEADPHONES_CARD))
     }
 
-    @Test fun duringACallItStaysInTheForeground() {
+    @Test fun duringACallItStaysInTheForegroundToResumeTheHeadphones() {
         connectHeadphones()
         start()
-        speaker.play(songs(1, seconds = 60))
-        speaker.waitToPlay()
+        headphones.play(songs(1, seconds = 60))
+        headphones.waitToPlay()
+        waitUntil("it's in the foreground") { isInForeground }
+        phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
         phone.startCall()
-        speaker.waitToStop()
+        headphones.waitToStop()
         advance(2 * TEN_MINUTES)
-        assertFalse(log.any { "out of the foreground" in it })
+        assertTrue(isInForeground)
         phone.endCall()
-        speaker.waitToPlay()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        headphones.waitToPlay()
     }
 
     @Test fun saysWhenAndroidForbidsTheForeground() {

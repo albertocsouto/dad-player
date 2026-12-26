@@ -38,7 +38,9 @@ If a screen gets its own state and logic that must survive a rotation, put it in
 
 - `AudioFocus` holds the only request of the app, and `FocusPolicy` decides what it means for the players. With one request per player, they would pause each other.
 - With headphones connected, other apps play there. The speaker's player leaves the focus, so it doesn't pause them and they don't pause it. It then learns about calls from the audio mode.
-- After a call, Android returns the focus about a second before the headphones' audio. The players wait for the call to end.
+- The speaker's player never resumes by itself, not even after a call: a sound that everybody hears only starts when the user asks.
+- After a call, Android returns the focus about a second before the headphones' audio. Their player waits for the call to end.
+- Android returns the focus whenever the app that took it "for a moment" releases it, even the next day. After five minutes without a call, `AudioFocus` leaves the line, so nothing starts by itself. It also does if the user presses play meanwhile.
 
 ### Background
 

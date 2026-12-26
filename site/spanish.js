@@ -20,7 +20,8 @@ const SPANISH = {
   'Put it on repeat on the speaker. You\'ll be listening to something else.':
     'Ponla a repetir en el altavoz. Tú estarás escuchando otra cosa.',
   'Grandma calls': 'Llama la abuela',
-  'Both pause, and they go on when you hang up.': 'Los dos se pausan, y siguen cuando cuelgas.',
+  'Both pause. When you hang up, yours goes on, and the speaker waits for you.':
+    'Los dos se pausan. Al colgar sigue lo tuyo, y el altavoz te espera.',
   'The headphones run out of battery': 'Los auriculares se quedan sin batería',
   'Yours pauses. It never jumps to the speaker.': 'Lo tuyo se pausa. Nunca salta al altavoz.',
   'Just one video': 'Solo un vídeo',
@@ -99,8 +100,8 @@ const SPANISH = {
   'Again? Again': '¿Otra vez? Otra vez',
   'Grandma is on the phone': 'La abuela está al teléfono',
   'Hang up': 'Colgar',
-  'It goes on when you hang up': 'Sigue cuando cuelgues',
-  'Where were we? Both go on': '¿Por dónde íbamos? Siguen los dos',
+  'Grandma first': 'Primero la abuela',
+  'Yours goes on. The speaker never starts by itself': 'Sigue lo tuyo. El altavoz nunca arranca solo',
   'Headphones disconnected. The speaker goes on': 'Auriculares desconectados. El altavoz sigue',
   'Connect': 'Conectar',
   'Connect your Bluetooth headphones and press play': 'Conecta tus auriculares Bluetooth y dale a reproducir',

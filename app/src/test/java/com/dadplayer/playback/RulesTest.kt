@@ -28,7 +28,7 @@ class RulesTest {
         assertTrue(sharesFocus(isSpeakerPlayer = false, headphonesConnected = false))
     }
 
-    private class FakePlayer(var isPlaying: Boolean) : FocusPolicy.Pausable {
+    private class FakePlayer(var isPlaying: Boolean, override val resumesByItself: Boolean = true) : FocusPolicy.Pausable {
         override val wantsToPlay get() = isPlaying
 
         override fun pause() {
@@ -61,20 +61,26 @@ class RulesTest {
         assertTrue(players.none { it.isPlaying })
     }
 
-    @Test fun withHeadphonesAnotherAppPausesOneAndACallPausesBoth() {
+    @Test fun withHeadphonesAnotherAppPausesOnlyTheirs() {
         val speaker = FakePlayer(true)
         val headphones = FakePlayer(true)
         val (inFocus, outOfFocus) = listOf(speaker, headphones).partition { sharesFocus(it == speaker, headphonesConnected = true) }
         val focusPolicy = FocusPolicy { inFocus }
-        val callPolicy = FocusPolicy { outOfFocus }
 
         focusPolicy.onLoss(transient = false)
         assertTrue(speaker.isPlaying)
         assertFalse(headphones.isPlaying)
+        assertEquals(listOf(speaker), outOfFocus)
+    }
 
-        callPolicy.onLoss(transient = true)
+    @Test fun aTransientLossOnlyResumesWhatResumesByItself() {
+        val speaker = FakePlayer(true, resumesByItself = false)
+        val headphones = FakePlayer(true)
+        val policy = FocusPolicy { listOf(speaker, headphones) }
+        policy.onLoss(transient = true)
         assertFalse(speaker.isPlaying)
-        callPolicy.onGain()
-        assertTrue(speaker.isPlaying)
+        policy.onGain()
+        assertFalse(speaker.isPlaying)
+        assertTrue(headphones.isPlaying)
     }
 }

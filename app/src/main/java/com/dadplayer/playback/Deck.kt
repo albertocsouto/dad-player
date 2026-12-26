@@ -115,6 +115,7 @@ class Deck(
     val blocked get() = output.isMissing
 
     override val wantsToPlay get() = exo.playWhenReady
+    override val resumesByItself get() = needsHeadphones
 
     /** Playing or buffering, so its service must stay in the foreground. */
     val needsForeground get() = exo.playWhenReady && exo.playbackState.let { it == Player.STATE_READY || it == Player.STATE_BUFFERING }
