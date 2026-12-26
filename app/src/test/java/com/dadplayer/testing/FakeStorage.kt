@@ -14,7 +14,7 @@ import java.io.File
 import java.io.FileNotFoundException
 import org.robolectric.Robolectric
 
-/** The phone's files, as Android's folder picker offers them. */
+/** The phone's files, as Android's folder picker offers them. They're among the app's, which Robolectric deletes after each test. */
 class FakeStorage : DocumentsProvider() {
     private class Doc(val content: File?, val modified: Long)
 
@@ -24,7 +24,7 @@ class FakeStorage : DocumentsProvider() {
     /** Creates or replaces a file, and the folders above it. */
     fun put(path: String, content: ByteArray, modified: Long = 1_000): Uri {
         path.split('/').dropLast(1).runningReduce { above, name -> "$above/$name" }.forEach { docs.getOrPut(it) { Doc(null, 0) } }
-        docs[path] = Doc(File.createTempFile("doc", null).apply { writeBytes(content) }, modified)
+        docs[path] = Doc(File.createTempFile("doc", null, context!!.filesDir).apply { writeBytes(content) }, modified)
         return file(path)
     }
 
