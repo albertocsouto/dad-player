@@ -2,6 +2,7 @@ package com.dadplayer.playback
 
 import android.media.AudioAttributes
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private const val MUSIC = AudioAttributes.USAGE_MEDIA
@@ -31,6 +32,29 @@ class OtherAppsRouterTest : PlaybackTest() {
         waitForLog(MOVED)
         assertEquals(1, moves)
         speaker.waitToPlay()
+    }
+
+    @Test fun theHeadphonesPlayerIsNotAnotherApp() {
+        connectHeadphones()
+        playOnTheSpeaker()
+        headphones.play(listOf(episode(-1).copy(uri = "https://nowhere.example/")))
+        phone.sounds(MUSIC, MUSIC)
+        letItPlay(600)
+        assertTrue("Android counts its sound before it plays", headphones.wantsToPlay && !headphones.isPlaying)
+        advance(100)
+        assertEquals(0, moves)
+    }
+
+    @Test fun besideBothPlayersAndroidAlreadyChoosesTheHeadphones() {
+        connectHeadphones()
+        playOnTheSpeaker()
+        headphones.play(songs(1, seconds = 600, first = 2))
+        headphones.waitToPlay()
+        phone.sounds(MUSIC, MUSIC)
+        letItPlay(1_000)
+        phone.sounds(MUSIC, MUSIC, MUSIC)
+        letItPlay(1_000)
+        assertEquals(0, moves)
     }
 
     @Test fun doesNotStutterBesideAnAppThatNeverSettles() {
