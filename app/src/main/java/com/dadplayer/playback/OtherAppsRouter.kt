@@ -33,6 +33,9 @@ private const val ALREADY_PLAYING_MS = 1_000L
  *
  * Android doesn't tell which app plays or where, only how many sounds are active. That's why this happens every time another app
  * starts while the speaker's player is playing.
+ *
+ * With the headphones' player active too, Android already chooses the headphones. Besides, it counts that player's sound before the
+ * player says it's playing, so it would look like another app.
  */
 class OtherAppsRouter(
     private val audio: AudioManager,
@@ -71,7 +74,8 @@ class OtherAppsRouter(
             val hasStarted = others > 0 && fewestOthers == 0
             fewestOthers = others
             val wasSpeakerPlaying = speaker.isPlaying && now - (speakerPlayingSince ?: now) > ALREADY_PLAYING_MS
-            if (hasStarted && wasSpeakerPlaying && headphones.device != null) moveToHeadphones()
+            val goesToTheSpeaker = headphones.device != null && !headphones.wantsToPlay
+            if (hasStarted && wasSpeakerPlaying && goesToTheSpeaker) moveToHeadphones()
         }
     }
 
