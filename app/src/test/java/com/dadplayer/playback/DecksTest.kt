@@ -282,6 +282,41 @@ class DecksTest : PlaybackTest() {
         }
     }
 
+    private fun finishTheQueues() {
+        for (deck in decks.all) {
+            deck.retain { it == deck.current }
+            deck.seekTo(deck.durationMs)
+        }
+        waitUntil("the queues end") { decks.all.none(Deck::wantsToPlay) }
+    }
+
+    @Test fun nothingFromOutsidePlaysWhatHasFinished() = afterAnything(::finishTheQueues) {
+        assertTrue("it played by itself after: $it", decks.all.none(Deck::wantsToPlay))
+    }
+
+    @Test fun aFinishedQueueLeavesTheFocus() {
+        speaker.play(songs(1, seconds = 1))
+        speaker.waitToPlay()
+        waitForLog("Speaker: ⏸ pause (end of the queue)")
+        waitForLog("Audio focus released: nothing is playing")
+        phone.connect()
+        phone.disconnect()
+        assertFalse("it would stop the other apps", phone.isAppInFocusLine)
+    }
+
+    @Test fun aCallDoesNotPlayAFinishedQueueAgain() {
+        connectHeadphones()
+        headphones.play(songs(1, seconds = 1))
+        headphones.waitToPlay()
+        headphones.waitToStop()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        phone.startCall()
+        phone.endCall()
+        phone.changeFocus(AudioManager.AUDIOFOCUS_GAIN)
+        advance(1_000)
+        assertFalse(headphones.wantsToPlay)
+    }
+
     @Test fun withoutTheFocusItDoesNotPlay() {
         for (answer in listOf(AudioManager.AUDIOFOCUS_REQUEST_FAILED, AudioManager.AUDIOFOCUS_REQUEST_DELAYED)) {
             phone.denyFocus(answer)

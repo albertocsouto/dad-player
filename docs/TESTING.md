@@ -54,6 +54,7 @@ Things to check after a change:
 - Both players at once, each on its output, also with the screen off.
 - Disconnecting and reconnecting the headphones while both play.
 - A call while both play.
+- A call after a queue has ended. Nothing must play afterwards.
 - Opening another app that plays sound while only the speaker's player is playing. It must sound on the headphones.
 - Resuming more than ten minutes after a pause, with the headphone buttons and from Android's media card.
 

@@ -21,7 +21,7 @@ class DeckTest : PlaybackTest() {
         assertEquals(1, speaker.currentIndex)
         assertEquals("Song 2", speaker.track!!.title)
         speaker.waitToStop()
-        waitForLog("Speaker: end of the queue")
+        waitForLog("Speaker: ⏸ pause (end of the queue)")
         assertEquals(1_000, speaker.durationMs)
     }
 
