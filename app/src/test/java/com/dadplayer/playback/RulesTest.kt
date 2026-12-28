@@ -53,12 +53,31 @@ class RulesTest {
         assertFalse(policy.isWaiting)
     }
 
+    @Test fun anotherTransientLossDoesNotForgetWhatWasPlaying() {
+        val wasPlaying = FakePlayer(true)
+        val paused = FakePlayer(false)
+        val policy = FocusPolicy { listOf(wasPlaying, paused) }
+        repeat(2) { policy.onLoss(transient = true) }
+        policy.onGain()
+        assertTrue(wasPlaying.isPlaying)
+        assertFalse(paused.isPlaying)
+    }
+
     @Test fun aPermanentLossDoesNotResume() {
         val players = listOf(FakePlayer(true), FakePlayer(true))
         val policy = FocusPolicy { players }
         policy.onLoss(transient = false)
         policy.onGain()
         assertTrue(players.none { it.isPlaying })
+    }
+
+    @Test fun aPermanentLossAfterATransientOneDoesNotResume() {
+        val player = FakePlayer(true)
+        val policy = FocusPolicy { listOf(player) }
+        policy.onLoss(transient = true)
+        policy.onLoss(transient = false)
+        policy.onGain()
+        assertFalse(player.isPlaying)
     }
 
     @Test fun withHeadphonesAnotherAppPausesOnlyTheirs() {

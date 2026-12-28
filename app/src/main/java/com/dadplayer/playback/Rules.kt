@@ -39,8 +39,9 @@ class FocusPolicy(private val players: () -> List<Pausable>) {
 
     val anyWantsToPlay get() = players().any { it.wantsToPlay }
 
+    /** Something else may interrupt before the players resume, such as a second call, so the ones that were waiting still wait. */
     fun onLoss(transient: Boolean) {
-        toResume = if (transient) players().filter { it.wantsToPlay && it.resumesByItself } else emptyList()
+        toResume = if (transient) players().filter { it in toResume || (it.wantsToPlay && it.resumesByItself) } else emptyList()
         players().forEach { it.pause() }
     }
 
