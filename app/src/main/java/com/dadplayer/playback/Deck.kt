@@ -156,10 +156,11 @@ class Deck(
             PlaybackLog.add("$title: ${if (playWhenReady) "▶ play" else "⏸ pause"} (${causeOf(reason, playWhenReady)})")
         }
 
+        /** ExoPlayer still wants to play after the end, so a call would pause it and then play the queue again. */
         override fun onPlaybackStateChanged(state: Int) {
             if (state == Player.STATE_READY) problem = null
+            if (state == Player.STATE_ENDED) exo.pause()
             if (state == Player.STATE_ENDED && !isEmpty) {
-                PlaybackLog.add("$title: end of the queue")
                 tracker.reportFinished(track?.id, positionMs = 0, durationMs)
                 main.post { cancelTimer() }
             }
@@ -198,7 +199,13 @@ class Deck(
     private fun causeOf(reason: Int, playWhenReady: Boolean) = when (reason) {
         Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY -> "headphones disconnected"
         Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM -> "sleep timer: end of the track"
-        else -> cause ?: if (!playWhenReady && problem != null) "the episode can't be loaded" else "the app"
+        else -> cause ?: ownCause(playWhenReady)
+    }
+
+    private fun ownCause(playWhenReady: Boolean) = when {
+        !playWhenReady && problem != null -> "the episode can't be loaded"
+        !playWhenReady && exo.playbackState == Player.STATE_ENDED -> "end of the queue"
+        else -> "the app"
     }
 
     private fun updateState(queueChanged: Boolean) {
